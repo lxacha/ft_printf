@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:54:32 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/23 14:24:34 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/23 16:00:49 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,10 +23,13 @@
 # define FALSE 0
 # endif
 
-
-
+# include <stdlib.h>
 # include <unistd.h>
 # include <stdio.h>
 # include <stdarg.h>
 
 int	ft_printf(const char *, ...);
+void	ft_putstr(char *s, int *char_pr);
+void	ft_putchar(char c, int *char_pr);
+void	ft_putnbr(int n, int *char_pr);
+char	*ft_itoa(int n);
