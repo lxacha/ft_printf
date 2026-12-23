@@ -6,23 +6,54 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:54:09 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/23 14:11:20 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:46:50 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "ft_printf.h"
 
-int	ft_printf(const char pre_phrase*, ...)
+void	check_preproc_arg(char format_spec)
+{
+	if ()
+}
+
+
+void	read_args(const char *pre_phrase, int *i, va_list args, int *char_pr)
+{
+	if(pre_phrase[*i] != '%')
+	{
+		if (pre_phrase[*i+1] != '\0')
+			check_preproc_arg(pre_phrase[*i+1], args, c);
+		*i += 1;
+	}
+	else
+	{
+		write(1,&pre_phrase[*i],1);
+		*c += 1;
+	}
+}
+/*
+i = arguments_index
+char_pr = chars_index
+
+ */
+int	ft_printf(const char *pre_phrase, ...)
 {
 	va_list	args;
-	int	pre_proc;
+	int	char_pr;
 	int	i;
 
-	pre_proc = 0;
+	char_pr = 0;
 	i = 0;
 	if (!pre_phrase)
 		return (-1);
 	va_start(args, pre_phrase);
-	while (pre_phrase[i])
+	while (pre_phrase[i] != '\0')
+	{
+		read_args(pre_phrase, &i, args, &char_pr);
+		i++;
+	}
+	va_end(args);
+	return (char_pr);
 
 }
