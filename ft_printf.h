@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:54:32 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/23 16:00:49 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/25 10:27:15 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,3 +33,4 @@ void	ft_putstr(char *s, int *char_pr);
 void	ft_putchar(char c, int *char_pr);
 void	ft_putnbr(int n, int *char_pr);
 char	*ft_itoa(int n);
+void	ft_putmemory(void *addr);
