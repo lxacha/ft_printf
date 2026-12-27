@@ -6,24 +6,33 @@
 /*   By: leolefeb <leolefebv@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 12:16:30 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/25 10:29:48 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/25 19:04:04 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "ft_printf.h"
+
+char	*translate_hex(char c, char *set, char *ret)
+{
+	ret[0] = set[c >> 4];
+	ret[1] = set[c & 15];
+}
 
 void	print_adress(void *tmp)
 {
 	unsigned long long addr_cp;
 	unsigned char	*char_addr;
 	int	i;
+	char	hex[2];
+	
 
 	i = 7;
-	addr_cp = ((unsigned long long)tmp );
-	char_addr = (unsigned char *) &addr_cp;
 	while (i >= 0)
 	{
-		write(1,&char_addr[i],1);
+		addr_cp = ((unsigned long long)tmp );
+		char_addr = (unsigned char *) &addr_cp;
+		translate_hex(char_addr[i], LOW_CASE, hex);
+		write(1, hex, 2);
 		i--;
 	}
 		

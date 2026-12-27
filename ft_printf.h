@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:54:32 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/25 10:27:15 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/27 13:49:08 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,14 @@
 # define FALSE 0
 # endif
 
+# ifndef LOW_CASE
+# define LOW_CASE  "0123456789abcdef"
+# endif
+
+# ifndef UPP_CASE
+# define UPP_CASE  "0123456789ABCDEF"
+# endif
+
 # include <stdlib.h>
 # include <unistd.h>
 # include <stdio.h>
@@ -33,4 +41,6 @@ void	ft_putstr(char *s, int *char_pr);
 void	ft_putchar(char c, int *char_pr);
 void	ft_putnbr(int n, int *char_pr);
 char	*ft_itoa(int n);
+void	ft_putnbr_unsigned(unsigned int a, int *char_pr);
 void	ft_putmemory(void *addr);
+void	ft_putnbr_base(int arg, char *set, int *char_pr);
