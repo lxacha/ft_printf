@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:54:32 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/27 13:49:08 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:36:30 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,10 @@
 # define UPP_CASE  "0123456789ABCDEF"
 # endif
 
+# ifndef NIL
+# define NIL  "(nil)"
+# endif
+
 # include <stdlib.h>
 # include <unistd.h>
 # include <stdio.h>
@@ -42,5 +46,6 @@ void	ft_putchar(char c, int *char_pr);
 void	ft_putnbr(int n, int *char_pr);
 char	*ft_itoa(int n);
 void	ft_putnbr_unsigned(unsigned int a, int *char_pr);
-void	ft_putmemory(void *addr);
-void	ft_putnbr_base(int arg, char *set, int *char_pr);
+void	ft_putmemory(void *addr, int *char_pr);
+void	ft_putnbr_base(unsigned int arg, char *set, int *char_pr);
+void	zero(unsigned int arg, char *set, int *char_pr);

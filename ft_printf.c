@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:54:09 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/27 14:28:33 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:35:17 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,16 +19,16 @@ void	check_preproc_arg(char format_spec, va_list arg, int *char_pr)
 	else if (format_spec == 's')
 		ft_putstr(va_arg(arg, char *), char_pr);
 	else if (format_spec == 'p')
-		ft_putmemory(va_arg(arg, void *));
+		ft_putmemory(va_arg(arg, void *), char_pr);
 	else if (format_spec == 'd' || format_spec == 'i')
 		ft_putnbr(va_arg(arg, int), char_pr);
 	else if (format_spec == 'u')
 		ft_putnbr_unsigned(va_arg(arg, unsigned int), char_pr);
 	else if (format_spec == 'x')
-		ft_putnbr_base(va_arg(arg, int), LOW_CASE, char_pr);
-/*	else if (format_spec == 'X')
-		ft_putnbr_base(va_arg(arg, int), UPP_CASE, char_pr);
-*/	else if (format_spec == '%')
+		zero(va_arg(arg, unsigned int), LOW_CASE, char_pr);
+	else if (format_spec == 'X')
+		zero(va_arg(arg, unsigned int), UPP_CASE, char_pr);
+	else if (format_spec == '%')
 		ft_putchar('%', char_pr);
 }
 

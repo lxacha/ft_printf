@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:57:40 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/27 14:34:30 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:46:42 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,35 +15,16 @@
 int	main()
 {
 	char	*a = "hello";
-	ft_printf("%x: %s",1233 , a);
-	printf("\n%d : %s",1 , a);
-/*
-	ft_printf("",);
-	printf("",);
+	//char	*b = NULL;
 
-	ft_printf("",);
-	printf("",);
+	int	chars = 0;
+	int	chars_true = 0;
 
-	ft_printf("",);
-	printf("",);
+	chars = ft_printf("%s", a);
+	printf("\n");
+	chars_true = printf("%s", a);
 
-	ft_printf("",);
-	printf("",);
+	printf("\nyours : %d\n true : %d ", chars, chars_true);
 	
-	ft_printf("",);
-	printf("",);
-	
-	ft_printf("",);
-	printf("",);
-
-	ft_printf("",);
-	printf("",);
-
-	ft_printf("",);
-	printf("",);
-
-	ft_printf("",);
-	printf("",);
-*/
 	return (0);
 }

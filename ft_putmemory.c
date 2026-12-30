@@ -6,19 +6,19 @@
 /*   By: leolefeb <leolefebv@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 12:16:30 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/25 19:04:04 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:44:47 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "ft_printf.h"
 
-char	*translate_hex(char c, char *set, char *ret)
+void	translate_hex(char c, char *set, char *ret)
 {
 	ret[0] = set[c >> 4];
 	ret[1] = set[c & 15];
 }
 
-void	print_adress(void *tmp)
+void	print_adress(void *tmp, int *char_pr)
 {
 	unsigned long long addr_cp;
 	unsigned char	*char_addr;
@@ -26,27 +26,32 @@ void	print_adress(void *tmp)
 	char	hex[2];
 	
 
-	i = 7;
+	i = 2;
 	while (i >= 0)
 	{
 		addr_cp = ((unsigned long long)tmp );
 		char_addr = (unsigned char *) &addr_cp;
 		translate_hex(char_addr[i], LOW_CASE, hex);
 		write(1, hex, 2);
+		*char_pr += 2;
 		i--;
 	}
 		
 }
 
-void	ft_putmemory(void *addr /*, unsigned int size, int *char_pr*/)
+void	ft_putmemory(void *addr, int *char_pr)
 {
 	void *tmp;
-	int	i;
-	int	new_line;
-		
-	new_line = 0;
+
 	tmp = addr;
-	print_adress(tmp);	
+	if (addr || addr != NULL)
+	{
+		write(1,"0x",2);
+		*char_pr += 2;
+		print_adress(tmp, char_pr);	
+	}
+	else
+		ft_putstr(NIL, char_pr);
 }
 
 /*output should look like
