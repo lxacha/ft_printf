@@ -6,7 +6,7 @@
 /*   By: leolefeb <leolefebv@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 12:16:30 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/30 14:44:47 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/30 15:40:25 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,13 +54,3 @@ void	ft_putmemory(void *addr, int *char_pr)
 		ft_putstr(NIL, char_pr);
 }
 
-/*output should look like
-
-three columns 1: hexa adress first character in line followed by ':'
-		2: content in hexa with a space every two characters
-		3: the content in printable characters
-		
-	(non print char replaced with a dot '.', each line is sixteen char,
-		if size is 0 nothing should be displayed)
-
-*/

@@ -6,14 +6,13 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:54:32 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/30 14:36:30 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/30 15:52:45 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 # ifndef FT_PRINTF_H
 # define FT_PRINTF_H
-# endif
 
 # ifndef TRUE
 # define TRUE  1
@@ -37,10 +36,9 @@
 
 # include <stdlib.h>
 # include <unistd.h>
-# include <stdio.h>
 # include <stdarg.h>
 
-int	ft_printf(const char *, ...);
+int	ft_printf(const char *pre_phrase, ...);
 void	ft_putstr(char *s, int *char_pr);
 void	ft_putchar(char c, int *char_pr);
 void	ft_putnbr(int n, int *char_pr);
@@ -49,3 +47,5 @@ void	ft_putnbr_unsigned(unsigned int a, int *char_pr);
 void	ft_putmemory(void *addr, int *char_pr);
 void	ft_putnbr_base(unsigned int arg, char *set, int *char_pr);
 void	zero(unsigned int arg, char *set, int *char_pr);
+
+# endif
