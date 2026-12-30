@@ -6,7 +6,7 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:54:09 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/30 18:50:18 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/30 19:46:03 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,10 +46,6 @@ void	read_args(const char *pre_phrase, int *i, va_list args, int *char_pr)
 		*char_pr += 1;
 	}
 }
-/*
-i = arguments_index
-char_pr = chars_index
- */
 
 int	ft_printf(const char *pre_phrase, ...)
 {
