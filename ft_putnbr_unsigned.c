@@ -6,11 +6,11 @@
 /*   By: leolefeb <leolefebv@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 02:22:55 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/27 02:50:38 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/30 18:43:25 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-# include "ft_printf.h"
+#include "ft_printf.h"
 
 void	ft_putnbr_unsigned(unsigned int a, int *char_pr)
 {
@@ -18,5 +18,5 @@ void	ft_putnbr_unsigned(unsigned int a, int *char_pr)
 	{
 		ft_putnbr_unsigned(a / 10, char_pr);
 	}
-	ft_putchar((a%10 + '0'),char_pr);
+	ft_putchar((a % 10 + '0'), char_pr);
 }

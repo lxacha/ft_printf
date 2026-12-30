@@ -6,51 +6,38 @@
 /*   By: leolefeb <leolefebv@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 12:16:30 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/30 15:40:25 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/30 18:46:57 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-# include "ft_printf.h"
+#include "ft_printf.h"
 
-void	translate_hex(char c, char *set, char *ret)
+void	print_adress(unsigned long tmp, int *char_pr)
 {
-	ret[0] = set[c >> 4];
-	ret[1] = set[c & 15];
-}
+	unsigned long	q;
+	unsigned long	remainder;
 
-void	print_adress(void *tmp, int *char_pr)
-{
-	unsigned long long addr_cp;
-	unsigned char	*char_addr;
-	int	i;
-	char	hex[2];
-	
-
-	i = 2;
-	while (i >= 0)
+	q = tmp / 16;
+	remainder = tmp % 16;
+	if (tmp > 0)
 	{
-		addr_cp = ((unsigned long long)tmp );
-		char_addr = (unsigned char *) &addr_cp;
-		translate_hex(char_addr[i], LOW_CASE, hex);
-		write(1, hex, 2);
-		*char_pr += 2;
-		i--;
+		print_adress(q, char_pr);
+		write(1, &LOW_CASE[remainder], 1);
+		*char_pr += 1;
 	}
-		
 }
 
 void	ft_putmemory(void *addr, int *char_pr)
 {
-	void *tmp;
+	unsigned long	tmp;
 
-	tmp = addr;
+	tmp = (unsigned long)addr;
 	if (addr || addr != NULL)
 	{
-		write(1,"0x",2);
+		write(1, "0x", 2);
 		*char_pr += 2;
-		print_adress(tmp, char_pr);	
+		print_adress(tmp, char_pr);
 	}
 	else
 		ft_putstr(NIL, char_pr);
 }
-

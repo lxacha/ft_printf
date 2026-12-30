@@ -6,11 +6,11 @@
 /*   By: leolefeb <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:54:09 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/30 16:00:01 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/30 18:50:18 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-# include "ft_printf.h"
+#include "ft_printf.h"
 
 void	check_preproc_arg(char format_spec, va_list arg, int *char_pr)
 {
@@ -32,31 +32,30 @@ void	check_preproc_arg(char format_spec, va_list arg, int *char_pr)
 		ft_putchar('%', char_pr);
 }
 
-
 void	read_args(const char *pre_phrase, int *i, va_list args, int *char_pr)
 {
-	if(pre_phrase[*i] == '%')
+	if (pre_phrase[*i] == '%')
 	{
-		if (pre_phrase[*i+1] != '\0')
-			check_preproc_arg(pre_phrase[*i+1], args, char_pr);
+		if (pre_phrase[*i + 1] != '\0')
+			check_preproc_arg(pre_phrase[*i + 1], args, char_pr);
 		*i += 1;
 	}
 	else
 	{
-		write(1,&pre_phrase[*i],1);
+		write(1, &pre_phrase[*i], 1);
 		*char_pr += 1;
 	}
 }
 /*
 i = arguments_index
 char_pr = chars_index
-
  */
+
 int	ft_printf(const char *pre_phrase, ...)
 {
+	int		char_pr;
+	int		i;
 	va_list	args;
-	int	char_pr;
-	int	i;
 
 	char_pr = 0;
 	i = 0;
@@ -70,5 +69,4 @@ int	ft_printf(const char *pre_phrase, ...)
 	}
 	va_end(args);
 	return (char_pr);
-
 }

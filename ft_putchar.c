@@ -6,7 +6,7 @@
 /*   By: leolefeb <leolefeb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:00:00 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/23 15:45:57 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/30 18:41:21 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,4 +17,3 @@ void	ft_putchar(char c, int *char_pr)
 	write(1, &c, 1);
 	*char_pr += 1;
 }
-

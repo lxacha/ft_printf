@@ -6,7 +6,7 @@
 /*   By: leolefeb <leolefeb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:00:00 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/23 16:01:53 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/30 18:42:02 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,4 +29,3 @@ void	ft_putnbr(int n, int *char_pr)
 	}
 	free(s_i);
 }
-

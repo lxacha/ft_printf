@@ -6,7 +6,7 @@
 /*   By: leolefeb <leolefeb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:00:00 by leolefeb          #+#    #+#             */
-/*   Updated: 2026/12/23 15:48:09 by leolefeb         ###   ########.fr       */
+/*   Updated: 2026/12/30 18:47:25 by leolefeb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,11 @@ void	ft_putstr(char *s, int *char_pr)
 
 	i = 0;
 	if (!s)
+	{
+		write(1, &"(null)", 6);
+		*char_pr += 6;
 		return ;
+	}
 	while (s[i] != '\0')
 	{
 		write(1, &s[i], 1);
@@ -26,4 +30,3 @@ void	ft_putstr(char *s, int *char_pr)
 		i++;
 	}
 }
-
